@@ -240,6 +240,10 @@ Plan controls during M1/M2, implement with each feature, test and document final
 
 Sensitive fitness photos and wellness information, unsafe generated advice, unauthorized trainer access, cross-user data, account and request abuse, prompt-injection if AI tools are used.
 
+## Repository-level checks
+
+The initial repository-check workflow scans Git history with a pinned, digest-verified Gitleaks release and redacts findings. This supplements private-repository security features. Before public release, enable available GitHub secret scanning and private vulnerability reporting and verify repository permissions.
+
 ## Final publication security
 
 Private until owner authorizes release on the planned date. Remove real student identifiers, confidential campus material, private assessment records, passwords, provider secrets, keys, signing files and restricted assets from public share. Verify actual Git history and permissions before visibility change. Use only authorized or synthetic datasets and original assets.

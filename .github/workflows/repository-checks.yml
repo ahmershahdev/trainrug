@@ -19,3 +19,18 @@ jobs:
           for file in README.md LICENSE SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md docs/ROADMAP.md docs/ARCHITECTURE.md docs/SUBMISSION.md docs/wiki/Home.md docs/wiki/_Sidebar.md docs/DESIGN.md docs/QUALITY.md docs/SECURITY-ENGINEERING.md llms.txt llms-full.txt; do
             grep -Fxq "$file" files.txt || { echo "Missing $file"; exit 1; }
           done
+      - name: Check out repository history for secret scanning
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history with pinned Gitleaks
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/gitleaks_8.30.1_linux_x64.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$archive"
+          printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$archive" | sha256sum --check -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --exit-code=1 --log-opts="--all" .
+
