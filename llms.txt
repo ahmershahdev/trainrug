@@ -1,0 +1,11 @@
+# Trainrung
+
+> Aptech 4th semester (HDSE-II) project; planned public release 2027-07-25. This private repository contains planning documentation until implementation and assessment are complete.
+
+- [README.md](https://github.com/ahmershahdev/aptech-dism-semester-4-trainrung/blob/main/README.md)
+- [docs/ROADMAP.md](https://github.com/ahmershahdev/aptech-dism-semester-4-trainrung/blob/main/docs/ROADMAP.md)
+- [docs/ARCHITECTURE.md](https://github.com/ahmershahdev/aptech-dism-semester-4-trainrung/blob/main/docs/ARCHITECTURE.md)
+- [docs/SECURITY-ENGINEERING.md](https://github.com/ahmershahdev/aptech-dism-semester-4-trainrung/blob/main/docs/SECURITY-ENGINEERING.md)
+- [docs/QUALITY.md](https://github.com/ahmershahdev/aptech-dism-semester-4-trainrung/blob/main/docs/QUALITY.md)
+- [docs/DESIGN.md](https://github.com/ahmershahdev/aptech-dism-semester-4-trainrung/blob/main/docs/DESIGN.md)
+- [docs/SUBMISSION.md](https://github.com/ahmershahdev/aptech-dism-semester-4-trainrung/blob/main/docs/SUBMISSION.md)
