@@ -7,7 +7,18 @@
 
 Welcome to the engineering guide for the private Trainrug repository and its Trainrung application. The platform includes training logs, a detailed exercise library with original illustrated videos, nutrition and recovery, progress tracking, consent-based coaching, community events and administration.
 
-Trainrug was developed for the final-year eProject assigned to Aptech students in Semester 4 (HDSE-II).
+Trainrug was built for the final-year project (FYP/eProject) assigned to Aptech students in Semester 4, **HDSE-II (Higher Diploma in Software Engineering II)**. We developed a full-stack fitness tracking and coaching workspace using MERN.
+
+## Project showcase
+
+The project showcase was prepared for both personal portfolio websites. These links will become available after the locally prepared portfolio changes are published.
+
+| Resource | Portfolio | GitHub Pages |
+|---|---|---|
+| Project page | [Trainrug](https://ahmershah.dev/projects/trainrug) | [Trainrug](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/) |
+| Walkthrough | [Video](https://ahmershah.dev/projects/trainrug/walkthrough-720.mp4) | [Video](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/walkthrough-720.mp4) |
+| Engineering article | [Making fitness records safe to retry](https://ahmershah.dev/blogs/trainrug-making-fitness-records-safe-to-retry) | [Article](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/article.html) |
+| Case study | [Building Trainrug](https://ahmershah.dev/blogs/trainrug-case-study-building-a-fitness-workspace) | [Case study](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/case-study.html) |
 
 ## Application preview
 
