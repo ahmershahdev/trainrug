@@ -1,11 +1,13 @@
-# Trainrung — Aptech 4th semester roadmap
+# Trainrug — Aptech HDSE-II semester roadmap
 
 **Term:** HDSE-II. **Planned public date:** 2027-07-25. Each milestone tracks two scoped workstreams. The final milestone carries the planned date, and intermediate milestone dates depend on the campus project schedule and progress.
+
+The working application, local fixtures, MERN integration tests, cross-browser tests and original product identity are available. See [software requirements and traceability](SRS.md) and [measured verification](QUALITY.md). The checklist below retains the semester-specific release gates and faculty-dependent requirements.
 
 ## M1 - Academic eProject requirements, architecture and research
 
 - [ ] Review the assigned Aptech semester eProject brief and faculty rubric. Confirm requirements, original user journeys, roles and academic deliverables (SRS, DFD, UML/ERD, test matrix, demo and presentation). Research at least three relevant product design examples and use original design.
-- [ ] Establish pinned stack toolchain, modular architecture, API and data model, threat model, local fixtures, documentation and CI. Plan public date without changing private repo access. Stack: MongoDB, Express.js, React.js, Node.js, TypeScript, Material UI, optional Python local AI engine.
+- [ ] Establish pinned stack toolchain, modular architecture, API and data model, threat model, local fixtures, documentation and CI. Plan public date without changing private repo access. Implemented stack: MongoDB, Express.js, React.js, Node.js, TypeScript, Material UI and local TypeScript ranking models.
 
 **Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
 
