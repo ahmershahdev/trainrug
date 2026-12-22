@@ -1,0 +1,15 @@
+# Trainrung
+
+> Trainrung is a personal fitness workspace for planning workouts, recording nutrition and recovery, and following goals and progress. The platform supports verified member accounts, consent-based coaching, and community enrollment.
+
+- [Home](https://trainrug.ahmershah.dev/): Product overview and account onboarding.
+- [Exercise library](https://trainrug.ahmershah.dev/exercises): Search and filter movements, then view detailed technique guides and locally hosted illustrated clips.
+- [Privacy](https://trainrug.ahmershah.dev/privacy): Account data, consent and export information.
+- [About](https://trainrug.ahmershah.dev/about): The independent fitness project and its purpose.
+- [Features](https://trainrug.ahmershah.dev/features): Training, nutrition, progress and community features.
+- [Training](https://trainrug.ahmershah.dev/training): Workout plans and scheduling.
+- [Coaching](https://trainrug.ahmershah.dev/coaching): Trainer connections and program assignment.
+- [Community](https://trainrug.ahmershah.dev/community): Events and challenges.
+- [Help center](https://trainrug.ahmershah.dev/help): Account recovery, verification and workspace help.
+- [Terms](https://trainrug.ahmershah.dev/terms): Service conditions.
+- [Full product reference](https://trainrug.ahmershah.dev/llms-full.txt): Detailed public feature description.
