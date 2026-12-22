@@ -2,7 +2,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import type { Server } from "node:http";
 import { randomUUID } from "node:crypto";
-import { mkdtempSync, unlinkSync, rmdirSync } from "node:fs";
+import { existsSync, mkdtempSync, unlinkSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createApp } from "../server/app";
@@ -10,12 +10,41 @@ import { createResendMailer } from "../server/mail";
 import { verifyCaptcha, type CaptchaConfig } from "../server/bot-protection";
 import { LocalStore, connectStore, type Store } from "../server/store";
 import { MongoClient } from "mongodb";
-import { today } from "../shared/domain";
+import { exercises, today } from "../shared/domain";
+import { exerciseGuides, guideFor, mediaFor } from "../shared/exercise-guides";
 
 let server: Server;
 let origin: string;
 let database: Store;
 const databaseName = `trainrung_test_${randomUUID().replaceAll("-", "")}`;
+test("editorial exercise guides match the catalogue and local media", () => {
+  assert.equal(Object.keys(exerciseGuides).length, exercises.length);
+  for (const exercise of exercises) {
+    const guide = guideFor(exercise);
+    assert.ok(guide, exercise.name);
+    assert.equal(guide.phases.length, 3);
+    assert.ok(
+      guide.phases.every(
+        (phase) =>
+          phase.title && phase.cue && ["start", "work"].includes(phase.image),
+      ),
+    );
+    assert.ok(
+      guide.primary.length &&
+        guide.supporting.length &&
+        guide.formChecks.length &&
+        guide.commonMistakes.length,
+    );
+    assert.ok(guide.summary && guide.easier && guide.harder && guide.practice);
+    assert.ok(["vertical", "horizontal"].includes(guide.layout));
+    assert.equal(new URL(guide.reference.url).protocol, "https:");
+    const media = mediaFor(exercise);
+    assert.ok(media);
+    for (const asset of [media.video, media.poster, media.captions]) {
+      assert.ok(existsSync(join(process.cwd(), "public", asset)), asset);
+    }
+  }
+});
 before(async () => {
   database = await connectStore(process.env.TEST_MONGODB_URI, databaseName);
   server = createApp(database, {
