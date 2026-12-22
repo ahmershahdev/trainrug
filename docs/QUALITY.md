@@ -9,10 +9,11 @@ Aptech 4th semester (HDSE-II) · Target 2027-07-25.
 - `npm run build` validates TypeScript and builds the optimized Vite assets.
 - `npm test` runs HTTP-level integration tests including CSRF, origin checking, injection-shaped input, session and recovery flows, cross-workspace access, stale writes, replay, and ten concurrent community clients.
 - `npm run test:e2e` exercises the actual optimized web application in desktop Chromium, Firefox, WebKit and a mobile Chromium viewport. Screenshots and failure traces appear in `test-results/`.
+- `npm run test:stress` runs baseline, spike, short sustained load, concurrency, rate limiting and application reinitialization checks using a disposable loopback MongoDB database.
 - Browser tests start an isolated local preview on port 3002 with an ignored test data file and provider credentials disabled. The ordinary preview and any real Resend configuration are kept out of test email flows.
 - `npm audit --omit=dev` checks production dependencies.
 
-The semester release gate still requires the documented full branch-coverage target, configured production infrastructure validation, extended stress and recovery checks, the campus rubric and assessment. No unmeasured coverage percentage or production performance claim is made.
+The semester release gate still requires the documented full branch-coverage target, configured production infrastructure validation, extended production-like soak and disaster recovery checks, the campus rubric and assessment. No unmeasured coverage percentage or production performance claim is made.
 
 The integration suite supports testing a real MongoDB server by setting `TEST_MONGODB_URI`. It creates a dedicated randomly named test database, exercises atomic rate counters, optimistic workspace writes and concurrent event membership, and drops only that test database at completion.
 
@@ -39,6 +40,37 @@ The first security-release browser run passed 17 of 18 applicable tests. WebKit 
 Application pull request [#11](https://github.com/ahmershahdev/trainrug/pull/11) passed [GitHub Actions run 51071801936](https://github.com/ahmershahdev/trainrug/actions/runs/51071801936), with an optimized build, 12 passing local-store tests (one MongoDB-only skip), all 13 MongoDB-backed tests, 18 browser tests (six intentional skips), zero known production dependency vulnerabilities, the Gitleaks history scan and the SonarCloud quality gate. Review corrections included explicit conditional HTTP validation, bounded route normalization, deterministic metadata replacement, reviewed static-content data files, media consistency tests and script-disabled dependency installation.
 
 The final local preview confirmed 2,301 identity, 767 gzip and 762 Brotli bytes for the public default catalog, an empty HTTP 304 retaining `Vary: Accept-Encoding`, immutable build assets delivered using Brotli, content-revisioned no-cache worker delivery and a working exercise detail route. The final optimized entry remained under the 500 kB minified warning threshold. See [performance and cache policy](PERFORMANCE.md).
+
+## Final release and local load verification
+
+The cleaned main branch passed [repository checks](https://github.com/ahmershahdev/trainrug/actions/runs/51083338473). The private release candidate [v1.0.0-rc.1](https://github.com/ahmershahdev/trainrug/releases/tag/v1.0.0-rc.1) passed the [container build, smoke test and registry publication](https://github.com/ahmershahdev/trainrug/actions/runs/51083969225). Installing production dependencies from the checksummed runtime ZIP and launching the extracted preview also passed the exercise API and movement-detail smoke checks.
+
+On 22 December 2026, the standalone load harness exercised the HTTP application against an isolated local MongoDB database. Each independent synthetic member retrieved the public exercise catalog and their workspace, recorded hydration, replayed the same operation and saved a workout. The harness verified final record counts and document versions for every client.
+
+| Phase | Concurrent clients | HTTP requests | Successful | Duration (s) | p50 (ms) | p95 (ms) | p99 (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 5 | 200 | 200 | 4.05 | 80.25 | 209.95 | 424.97 |
+| Baseline | 10 | 400 | 400 | 6.33 | 135.60 | 281.88 | 417.66 |
+| Spike | 20 | 1,000 | 1,000 | 13.41 | 250.72 | 437.27 | 483.98 |
+| Short sustained load | 10 | 800 | 800 | 68.54 | 79.49 | 236.93 | 321.18 |
+
+All 2,400 workload requests returned HTTP 200. Additional adversarial and recovery scenarios passed:
+
+- Twenty clients competed for 15 event places. Exactly 15 joined and five received HTTP 409. Repeating accepted enrollment requests preserved the member count, and cancelling all memberships returned it to zero.
+- Twenty simultaneous changes to the same workspace version produced one success and 19 conflicts. Replaying the accepted operation left exactly one new hydration record.
+- A 200-request burst from one simulated client IP returned 180 HTTP 200 and 20 HTTP 429 responses. A separate client remained able to retrieve the catalog.
+- Closing and recreating the application listener and MongoDB connection preserved all 46 synthetic member sessions and their checked workspace records.
+
+Reproduce with a local MongoDB instance, in PowerShell:
+
+```powershell
+$env:TEST_MONGODB_URI = 'mongodb://127.0.0.1:27017'
+npm run test:stress
+```
+
+The harness binds only to loopback, creates a random test database, uses synthetic client IPs and records, and drops that database when finished. This run measured local HTTP response latency and consistency with the client and app executing in the same process. Production throughput, infrastructure failover, long-duration soak, resource profiling and live provider verification remain separate release checks.
+
+## Remaining release verification
 
 - Build a requirements-to-test matrix against the assigned campus project brief. Map every supported user role, screen, endpoint, business workflow, failure path and unauthorized operation.
 - Test tools: Vitest/Jest, React Testing Library, API integration, MongoDB transactions, TypeScript coverage, pytest for Python model service, Playwright, k6, Docker Compose.

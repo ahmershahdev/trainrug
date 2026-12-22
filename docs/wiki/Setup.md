@@ -43,6 +43,15 @@ npm audit --omit=dev
 
 The integration suite can target a real database by setting `TEST_MONGODB_URI`. Tests use an isolated randomly named database and remove the test database on completion. The browser test server runs on port 3002 with local fixture data and disabled live email/CAPTCHA providers.
 
+To reproduce the local MongoDB stress, concurrency and application reinitialization verification in PowerShell:
+
+```powershell
+$env:TEST_MONGODB_URI = 'mongodb://127.0.0.1:27017'
+npm run test:stress
+```
+
+The harness uses an isolated database and synthetic member accounts, accepts only a loopback MongoDB URI, and prints phase latency and response measurements. See [Quality verification](../QUALITY.md) for the recorded results.
+
 ## Production requirements
 
 `npm start` serves the optimized build and enforces production account and security configuration. See the [repository environment template](https://github.com/ahmershahdev/trainrug/blob/main/.env.example) for the configuration names.
