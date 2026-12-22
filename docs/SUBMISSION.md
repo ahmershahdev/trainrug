@@ -4,7 +4,7 @@
 |---|---|
 | Project | Trainrug (Trainrung fitness application) |
 | Term | 4th Semester (HDSE-II) |
-| Track label | Aptech ACCP / ADSE pathway, following DISM and HDSE-I |
+| Track label | Aptech HDSE-II final-year eProject |
 | Planned public release | **2027-07-25** (Asia/Karachi) |
 | Visibility until release | Private |
 | Graduation target | August 2028 |

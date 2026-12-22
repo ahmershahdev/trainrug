@@ -12,7 +12,7 @@ Trainrug is a private academic repository for the Trainrung fitness platform. It
 
 ## Academic context
 
-Trainrug was built for the final-year eProject assigned to Aptech students in Semester 4 (HDSE-II). We developed a MERN fitness tracking and coaching workspace.
+Trainrug was built for the final-year project (FYP/eProject) assigned to Aptech students in Semester 4, **HDSE-II (Higher Diploma in Software Engineering II)**. We developed a full-stack fitness tracking and coaching workspace using MERN.
 
 | Item | Status |
 |---|---|
@@ -22,6 +22,17 @@ Trainrug was built for the final-year eProject assigned to Aptech students in Se
 | Graduation target | August 2028 |
 | Application | Working local implementation with browser and MongoDB verification |
 | Production | Environment configuration and live service validation pending |
+
+## Project showcase
+
+The project showcase was prepared for both personal portfolio websites. These links will become available after the locally prepared portfolio changes are published.
+
+| Resource | Portfolio | GitHub Pages |
+|---|---|---|
+| Project page | [Trainrug](https://ahmershah.dev/projects/trainrug) | [Trainrug](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/) |
+| Walkthrough | [Video](https://ahmershah.dev/projects/trainrug/walkthrough-720.mp4) | [Video](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/walkthrough-720.mp4) |
+| Engineering article | [Making fitness records safe to retry](https://ahmershah.dev/blogs/trainrug-making-fitness-records-safe-to-retry) | [Article](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/article.html) |
+| Case study | [Building Trainrug](https://ahmershah.dev/blogs/trainrug-case-study-building-a-fitness-workspace) | [Case study](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/case-study.html) |
 
 ## Screenshots
 
