@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" role="img" aria-labelledby="title">
+  <title id="title">Trainrung</title>
+  <rect width="64" height="64" rx="15" fill="#c7f75b"/>
+  <path fill="#191c17" d="M13 48 29 16h9L22 48zm17 0 16-32h9L39 48zM24 30h25l-4 8H20z"/>
+  <text x="78" y="45" font-family="DM Sans, Arial, sans-serif" font-weight="800" font-size="43" letter-spacing="-2.5" fill="#20251c">trainrung<tspan fill="#84a92f">.</tspan></text>
+</svg>
