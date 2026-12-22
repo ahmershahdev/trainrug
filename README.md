@@ -12,7 +12,7 @@ Trainrug is a private academic repository for the Trainrung fitness platform. It
 
 ## Academic context
 
-Aptech Pakistan's curriculum lists **HDSE-II (Higher Diploma in Software Engineering II)** as the fourth semester stage, following DISM and HDSE-I. Its Module IV covers React, MongoDB, Node.js and a full-stack MERN eProject. Trainrug is an independent Aptech DISM/ACCP student project developed for the Semester 4 HDSE-II FYP/eProject. The campus-issued brief and assessment rubric govern the final submission. [Official Aptech HDSE curriculum](https://aptech-education.com.pk/courses-hdse) · [Module IV MERN curriculum PDF](https://aptech-education.com.pk/assets/docs/HDSE.pdf#page=2)
+Trainrug was built for the final-year project (FYP/eProject) assigned to Aptech students in Semester 4, **HDSE-II (Higher Diploma in Software Engineering II)**. We developed a full-stack fitness tracking and coaching workspace using MERN.
 
 | Item | Status |
 |---|---|
@@ -22,6 +22,17 @@ Aptech Pakistan's curriculum lists **HDSE-II (Higher Diploma in Software Enginee
 | Graduation target | August 2028 |
 | Application | Working local implementation with browser and MongoDB verification |
 | Production | Environment configuration and live service validation pending |
+
+## Project showcase
+
+The project showcase was prepared for both personal portfolio websites. These links will become available after the locally prepared portfolio changes are published.
+
+| Resource | Portfolio | GitHub Pages |
+|---|---|---|
+| Project page | [Trainrug](https://ahmershah.dev/projects/trainrug) | [Trainrug](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/) |
+| Walkthrough | [Video](https://ahmershah.dev/projects/trainrug/walkthrough-720.mp4) | [Video](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/walkthrough-720.mp4) |
+| Engineering article | [Making fitness records safe to retry](https://ahmershah.dev/blogs/trainrug-making-fitness-records-safe-to-retry) | [Article](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/article.html) |
+| Case study | [Building Trainrug](https://ahmershah.dev/blogs/trainrug-case-study-building-a-fitness-workspace) | [Case study](https://ahmershahdev.github.io/ahmershahdev/projects/trainrug/case-study.html) |
 
 ## Screenshots
 

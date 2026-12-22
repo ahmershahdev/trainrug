@@ -1,6 +1,6 @@
 # Trainrung software requirements and implementation traceability
 
-Trainrung provides a personal fitness workspace where members can organize training, record nutrition and recovery, monitor progress and optionally work with a trainer. The project follows the Aptech HDSE-II MERN stack with an independent original interface.
+Trainrung provides a personal fitness workspace where members can organize training, record nutrition and recovery, monitor progress and optionally work with a trainer. We built the project using MERN for the Aptech Semester 4 HDSE-II final-year eProject, with an original interface.
 
 ## Actors and functional requirements
 
