@@ -65,6 +65,7 @@ foreach ($source in $mapping.Keys) {
     foreach ($link in $wikiLinks.Keys) {
         $content = $content.Replace("]($link)", "]($($wikiLinks[$link]))")
         $content = $content.Replace("](docs/$link)", "]($($wikiLinks[$link]))")
+        $content = $content.Replace("](../$link)", "]($($wikiLinks[$link]))")
     }
     [IO.File]::WriteAllText((Join-Path $wikiClone $mapping[$source]), $content, [Text.UTF8Encoding]::new($false))
 }

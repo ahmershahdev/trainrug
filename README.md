@@ -237,7 +237,7 @@ npm audit --omit=dev
 
 The application has been verified locally and through GitHub Actions with an actual MongoDB service, Chromium, Firefox, WebKit and mobile Chromium. Authentication, permissions, request validation, activity logging, capacity races, catalog invalidation, CAPTCHA challenge simulation, offline behavior and exercise video delivery are covered.
 
-| Check | Latest application PR result |
+| Check | Verified result |
 |---|---|
 | TypeScript and optimized build | Passed |
 | Local-store integration | 12 passed, 1 MongoDB-only test skipped |
@@ -245,10 +245,16 @@ The application has been verified locally and through GitHub Actions with an act
 | Desktop and mobile browser workflows | 18 passed, 6 engine-specific skips |
 | Production dependency audit | 0 known vulnerabilities |
 | Gitleaks history scan and SonarCloud quality gate | Passed |
+| Docker build, preview smoke and registry publication | Passed on the private release candidate |
+| Runtime ZIP installation and preview smoke | Passed |
+| Local MongoDB baseline, spike and short sustained load | 2,400 successful workload requests, up to 20 concurrent users |
+| Capacity, replay, throttling and application reinitialization | Passed, 46 independent workspaces retained |
 
 [Application PR #11](https://github.com/ahmershahdev/trainrug/pull/11) · [GitHub Actions verification run](https://github.com/ahmershahdev/trainrug/actions/runs/51071801936)
 
-The earlier complete security API coverage run measured 84.57% branches across instrumented files, including tests. The full branch-coverage target, live provider verification, extended recovery/stress testing and faculty assessment remain release milestones.
+The earlier complete security API coverage run measured 84.57% branches across instrumented files, including tests. The full branch-coverage target, live provider verification, production-like extended load and disaster recovery testing, and faculty assessment remain release milestones.
+
+[Final main verification](https://github.com/ahmershahdev/trainrug/actions/runs/51083338473) · [Private release and runtime package](https://github.com/ahmershahdev/trainrug/releases/tag/v1.0.0-rc.1)
 
 [Detailed test evidence and release gates](docs/QUALITY.md)
 

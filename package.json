@@ -14,6 +14,7 @@
     "test": "tsx --test tests/*.test.ts",
     "test:coverage": "tsx --test --experimental-test-coverage tests/*.test.ts",
     "test:e2e": "playwright test",
+    "test:stress": "tsx scripts/stress-local.ts",
     "seed:local": "tsx scripts/seed-local.ts",
     "evaluate:model": "tsx scripts/evaluate-model.ts",
     "check": "npm run build && npm test"
