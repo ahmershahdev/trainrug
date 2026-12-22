@@ -1,0 +1,51 @@
+name: Application container
+on:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/container.yml
+      - package*.json
+      - src/**
+      - server/**
+      - shared/**
+      - public/**
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build application image
+        run: docker build --tag trainrug:verify .
+      - name: Smoke test optimized application
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name trainrug-smoke -p 127.0.0.1:3000:3000 -e LOCAL_STORE_PATH=/tmp/trainrug.json trainrug:verify node --import tsx server/index.ts --preview
+          trap 'docker logs trainrug-smoke; docker rm -f trainrug-smoke' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 2 http://localhost:3000/api/exercises > /tmp/exercises.json
+          node -e "JSON.parse(require('fs').readFileSync('/tmp/exercises.json','utf8'))"
+          curl --fail --silent --show-error http://localhost:3000/robots.txt
+      - name: Publish private release image
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$RELEASE_TAG"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag trainrug:verify "$image"
+          docker push "$image"
+          docker logout ghcr.io
