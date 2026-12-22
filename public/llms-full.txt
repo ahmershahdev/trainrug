@@ -1,0 +1,50 @@
+# Trainrung — product reference
+
+Canonical website: https://trainrug.ahmershah.dev/
+
+Trainrung is an independent academic fitness tracking platform. It brings training, nutrition, recovery, goals, progress tracking and coaching into a personal workspace. It is intended for general fitness and wellness tracking.
+
+## Public information
+
+- Home: https://trainrug.ahmershah.dev/
+- Exercise library: https://trainrug.ahmershah.dev/exercises
+- Goblet squat: https://trainrug.ahmershah.dev/exercises/goblet-squat
+- Push up: https://trainrug.ahmershah.dev/exercises/push-up
+- Romanian deadlift: https://trainrug.ahmershah.dev/exercises/romanian-deadlift
+- Single arm row: https://trainrug.ahmershah.dev/exercises/single-arm-row
+- Plank: https://trainrug.ahmershah.dev/exercises/plank
+- Reverse lunge: https://trainrug.ahmershah.dev/exercises/reverse-lunge
+- Overhead press: https://trainrug.ahmershah.dev/exercises/overhead-press
+- Brisk walk: https://trainrug.ahmershah.dev/exercises/brisk-walk
+- Dead bug: https://trainrug.ahmershah.dev/exercises/dead-bug
+- Hip bridge: https://trainrug.ahmershah.dev/exercises/hip-bridge
+- Bird dog: https://trainrug.ahmershah.dev/exercises/bird-dog
+- Step up: https://trainrug.ahmershah.dev/exercises/step-up
+- Privacy: https://trainrug.ahmershah.dev/privacy
+- About: https://trainrug.ahmershah.dev/about
+- Features: https://trainrug.ahmershah.dev/features
+- Training: https://trainrug.ahmershah.dev/training
+- Coaching: https://trainrug.ahmershah.dev/coaching
+- Community: https://trainrug.ahmershah.dev/community
+- Help: https://trainrug.ahmershah.dev/help
+- Terms: https://trainrug.ahmershah.dev/terms
+
+## Member workspace
+
+A verified member can create and maintain personal fitness profiles with training focus, experience level, weekly workout and daily hydration targets. Members can create workout logs with exercise sets, repetitions, weight, duration, date and notes; browse and filter exercises by group, equipment and experience; view 12 illustrated movement guides with captioned videos, technique steps, target muscles, form corrections and progressions; save and reuse training plans; schedule sessions on a training calendar; and use an in-app resting timer. Dashboard summaries and chart values are calculated from the member's stored records.
+
+Nutrition logs capture meal type, food name, calories and macronutrients. Recovery logs capture water intake and sleep hours and quality. Progress records capture body weight and notes. Members can set measurable goals with deadlines, create and complete habits, and view their personal weight trends and personal bests.
+
+The routine builder ranks available catalog exercises using a local model trained on synthetic preference examples and profile preferences to generate an editable workout draft. An engagement reminder uses training frequency and weekly targets to surface an optional check-in. Members review and save their own routines. It provides general exercise information and does not diagnose, treat or prescribe medical care.
+
+## Coaching and community
+
+Members can connect with a verified trainer and grant access to a limited training summary through settings. A connected trainer can exchange messages and assign training programs. Members control their consent and may disconnect a trainer.
+
+Community events and challenges support enrollment and cancellation with capacity checks. An administrator can manage member and trainer accounts, moderate the exercise catalog, review feedback and export platform reports.
+
+## Privacy and security
+
+Private workspace data requires an authenticated account. The application supports email verification, password recovery, account session revocation, request validation, CSRF protection, nonce-based CSP, rate limits, a honeypot and configured dual-version Google reCAPTCHA. Resend provides configured account email delivery. Members can export their own records and correct or remove individual entries. Public search indexing excludes account, workspace and API routes. A static offline fallback is available when a network connection is lost.
+
+Technology: React, TypeScript, Material UI, Express, Node.js and MongoDB. The project also includes a local persistent demo mode for development and evaluation with synthetic fitness records.
