@@ -244,8 +244,12 @@ export function createApp(store: Store, config: Config) {
     legacyHeaders: false,
     message: { error: "Too many account requests. Try again later." },
   });
-  const authAction = (req: Request) =>
-    req.path.toLowerCase().replace(/\/+$/, "");
+  const authAction = (req: Request) => {
+    const path = req.path.toLowerCase();
+    let end = path.length;
+    while (end > 0 && path[end - 1] === "/") end--;
+    return path.slice(0, end);
+  };
   const protectedActions = new Set([
     "/register",
     "/login",

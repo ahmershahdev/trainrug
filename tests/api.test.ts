@@ -876,7 +876,7 @@ test("administrator, trainer consent, assigned program and catalog invalidation"
     const oldTag = old.headers.get("etag")!;
     assert.ok(oldTag);
     const unchanged = await fetch(`${base}/api/exercises`, {
-      headers: { "If-None-Match": oldTag },
+      headers: { "If-None-Match": oldTag, "Cache-Control": "max-age=0" },
     });
     assert.equal(unchanged.status, 304);
     assert.match(unchanged.headers.get("vary")!, /Accept-Encoding/i);
@@ -906,7 +906,7 @@ test("administrator, trainer consent, assigned program and catalog invalidation"
     );
     assert.notEqual(old.headers.get("etag"), catalog.headers.get("etag"));
     const revalidated = await fetch(`${base}/api/exercises`, {
-      headers: { "If-None-Match": oldTag },
+      headers: { "If-None-Match": oldTag, "Cache-Control": "max-age=0" },
     });
     assert.equal(revalidated.status, 200);
     assert.deepEqual(await revalidated.json(), catalog.data);

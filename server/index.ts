@@ -174,6 +174,21 @@ const escape = (s: string) =>
         ch
       ]!,
   );
+// The template is owned by this application. Locate its unique metadata
+// attributes directly so multiline tags do not require backtracking patterns.
+function replaceTemplateTag(
+  html: string,
+  attribute: string,
+  replacement: string,
+) {
+  const index = html.indexOf(attribute);
+  if (index < 0) throw new Error(`Missing template attribute: ${attribute}`);
+  const start = html.lastIndexOf("<", index);
+  const end = html.indexOf(">", index);
+  if (start < 0 || end < 0)
+    throw new Error(`Malformed template tag: ${attribute}`);
+  return html.slice(0, start) + replacement + html.slice(end + 1);
+}
 for (const [path, page] of Object.entries(publicPages)) {
   pages[path] = {
     title: `${page.title} — Trainrung`,
@@ -240,40 +255,48 @@ app.get(/.*/, pageLimit, async (req, res) => {
     "utf8",
   );
   if (vite) html = await vite.transformIndexHtml(req.originalUrl, html);
-  html = html
-    .replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
-    .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?\s*>/,
+  html = html.replace(
+    /<title>.*?<\/title>/,
+    () => `<title>${escape(title)}</title>`,
+  );
+  const metadata = [
+    [
+      'name="description"',
       `<meta name="description" content="${escape(description)}">`,
-    )
-    .replace(
-      /<link rel="canonical" href="[^"]*"\s*\/?\s*>/,
+    ],
+    [
+      'rel="canonical"',
       page
         ? `<link rel="canonical" href="${escape(publicUrl + canonicalPath)}">`
         : '<meta name="robots" content="noindex, nofollow">',
-    )
-    .replace(
-      /<meta property="og:title" content="[^"]*"\s*\/?\s*>/,
+    ],
+    [
+      'property="og:title"',
       `<meta property="og:title" content="${escape(title)}">`,
-    )
-    .replace(
-      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?\s*>/,
+    ],
+    [
+      'property="og:description"',
       `<meta property="og:description" content="${escape(description)}">`,
-    )
-    .replace(
-      /<meta property="og:url" content="[^"]*"\s*\/?\s*>/,
+    ],
+    [
+      'property="og:url"',
       `<meta property="og:url" content="${escape(publicUrl + (page ? canonicalPath : "/"))}">`,
-    )
-    .replace(
-      '<div id="root"></div>',
-      `<div id="root">${page ? `<main><nav><a href="/">Trainrung</a></nav>${page.content}</main>` : privatePage ? `<main><h1>${escape(title.split(" — ")[0])}</h1><p>Loading Trainrung…</p></main>` : '<main><h1>404 · Page not found</h1><p>This page is no longer on your route.</p><a href="/">Back to home</a></main>'}</div>`,
-    );
+    ],
+  ];
+  for (const [attribute, value] of metadata)
+    html = replaceTemplateTag(html, attribute, value);
   if (detailMedia) {
-    html = html.replace(
-      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?\s*>/,
+    html = replaceTemplateTag(
+      html,
+      'property="og:image"',
       `<meta property="og:image" content="${publicUrl}${detailMedia.poster}">`,
     );
   }
+  html = html.replace(
+    '<div id="root"></div>',
+    () =>
+      `<div id="root">${page ? `<main><nav><a href="/">Trainrung</a></nav>${page.content}</main>` : privatePage ? `<main><h1>${escape(title.split(" — ")[0])}</h1><p>Loading Trainrung…</p></main>` : '<main><h1>404 · Page not found</h1><p>This page is no longer on your route.</p><a href="/">Back to home</a></main>'}</div>`,
+  );
   const schema = page
     ? {
         "@context": "https://schema.org",
@@ -355,7 +378,8 @@ app.get(/.*/, pageLimit, async (req, res) => {
   html = html
     .replace(
       "</head>",
-      `<meta property="csp-nonce" nonce="${nonce}">${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>` : ""}</head>`,
+      () =>
+        `<meta property="csp-nonce" nonce="${nonce}">${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>` : ""}</head>`,
     )
     .replace(
       /<(script|style)(?=\s|>)(?![^>]*\bnonce=)/g,

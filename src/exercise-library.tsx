@@ -137,7 +137,9 @@ export function ExerciseLibrary({ compact = false }: { compact?: boolean }) {
   const items = catalog ?? [];
   const equipmentOptions = [
     "All equipment",
-    ...Array.from(new Set(items.map((e) => e.equipment))).sort(),
+    ...Array.from(new Set(items.map((e) => e.equipment))).sort((a, b) =>
+      a.localeCompare(b),
+    ),
   ];
   const search = query.trim().toLowerCase();
   const results = items.filter((exercise) => {
