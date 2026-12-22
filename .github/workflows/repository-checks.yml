@@ -24,16 +24,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
       - run: npm test
         env:
           TEST_MONGODB_URI: mongodb://127.0.0.1:27017
       - run: npm audit --omit=dev --audit-level=moderate
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
@@ -67,4 +67,3 @@ jobs:
           printf '%s  %s\n' '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb' "$archive" | sha256sum --check -
           tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git --redact=100 --exit-code=1 --log-opts="--all" .
-
